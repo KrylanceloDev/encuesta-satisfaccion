@@ -60,19 +60,26 @@ encuesta_satisfaccion/
 
 ### Requisitos previos
 
-- XAMPP con PHP y MariaDB.
+- XAMPP con PHP 8.2.12 y MariaDB.
+- Extensiones de PHP `PDO_MySQL` y `mbstring` habilitadas.
 - Un navegador web.
 - Git (para clonar el repositorio).
 
 ### 1. Clonar el repositorio
 
-Ejecutar el siguiente comando en la terminal:
+Abrir una terminal dentro del directorio `htdocs` de XAMPP:
 
 ```bash
-git clone https://github.com/KrylanceloDev/encuesta-satisfaccion.git
+cd C:\xampp\htdocs
 ```
 
-Colocar la carpeta del proyecto dentro del directorio `htdocs` de XAMPP.
+Ejecutar el siguiente comando:
+
+```bash
+git clone https://github.com/KrylanceloDev/encuesta-satisfaccion.git encuesta_satisfaccion
+```
+
+Esto creará la carpeta `encuesta_satisfaccion` dentro del directorio `htdocs`.
 
 ### 2. Iniciar los servicios
 
@@ -89,7 +96,7 @@ Abrir phpMyAdmin desde el navegador:
 http://localhost/phpmyadmin
 ```
 
-Importar el archivo `database/schema.sql`.
+Seleccionar la opción **Importar**, elegir el archivo `database/schema.sql` y ejecutar la importación.
 
 Este archivo crea automáticamente la base de datos `encuesta_satisfaccion_db` y la tabla `encuestas_satisfaccion`, incluyendo sus campos, restricciones y valores predeterminados.
 
