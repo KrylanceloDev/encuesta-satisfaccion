@@ -16,7 +16,6 @@ Aplicación web desarrollada en PHP que permite registrar opiniones de usuarios 
 
 - Registro de opiniones mediante un formulario.
 - Validación de nombre, correo electrónico, calificación y comentarios.
-- Prevención del registro de correos electrónicos duplicados.
 - Calificación del servicio mediante un sistema de cinco estrellas.
 - Confirmación visual después de registrar una opinión.
 - Conservación de los datos ingresados cuando existen errores de validación.
