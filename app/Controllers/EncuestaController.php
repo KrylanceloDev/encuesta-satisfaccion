@@ -54,30 +54,15 @@ class EncuestaController
         // Validar correo
         if ($correo === '') {
             $errores['correo'] = 'El correo electrónico es obligatorio.';
-
         } elseif (mb_strlen($correo) > 255) {
             $errores['correo'] = 'El correo no puede superar los 255 caracteres.';
-
         } elseif (!filter_var($correo, FILTER_VALIDATE_EMAIL)) {
             $errores['correo'] = 'Ingresa un correo electrónico válido.';
-
-        } else {
-            $dominio = substr(strrchr($correo, '@'), 1);
-
-            if (
-                !checkdnsrr($dominio, 'MX') &&
-                !checkdnsrr($dominio, 'A') &&
-                !checkdnsrr($dominio, 'AAAA')
-            ) {
-                $errores['correo'] = 'El dominio del correo electrónico no existe.';
-
-            } elseif ($this->modelo->existeCorreo($correo)) {
-                $errores['correo'] = 'Este correo electrónico ya está registrado.';
-            }
         }
 
         // Validar calificación
         if (
+            (!is_string($calificacion) && !is_int($calificacion)) ||
             filter_var($calificacion, FILTER_VALIDATE_INT) === false ||
             (int) $calificacion < 1 ||
             (int) $calificacion > 5

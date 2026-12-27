@@ -10,9 +10,7 @@ CREATE TABLE IF NOT EXISTS encuestas_satisfaccion (
     correo VARCHAR(255) NOT NULL,
     calificacion TINYINT UNSIGNED NOT NULL DEFAULT 5,
     comentarios VARCHAR(500) NULL,
-    fecha_registro TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
-    UNIQUE KEY uq_correo (correo)
+    fecha_registro TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB
   DEFAULT CHARACTER SET=utf8mb4
   COLLATE=utf8mb4_unicode_ci;

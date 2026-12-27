@@ -34,20 +34,6 @@ class Encuesta
         ]);
     }
 
-    // Comprobar si un correo ya está registrado
-    public function existeCorreo(string $correo): bool
-    {
-        $sql = "SELECT COUNT(*) FROM encuestas_satisfaccion
-                WHERE correo = :correo";
-
-        $consulta = $this->conexion->prepare($sql);
-        $consulta->execute([
-            ':correo' => $correo
-        ]);
-
-        return (int) $consulta->fetchColumn() > 0;
-    }
-
     // Obtener todas las reseñas de la más reciente a la más antigua
     public function obtenerTodas(): array
     {
