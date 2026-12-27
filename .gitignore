@@ -1,0 +1,21 @@
+# Configuración local y credenciales
+.env
+.env.*
+!.env.example
+
+# Archivos temporales
+*.log
+*.tmp
+*.temp
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Configuración personal de editores
+.vscode/
+.idea/
+
+# Dependencias
+/vendor/
